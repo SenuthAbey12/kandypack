@@ -83,27 +83,26 @@ async function createMissingTables() {
         `;
 
         // Execute all CREATE TABLE statements
-        await connection.execute(createTruckTable);
-        console.log('✅ Created truck table');
+       await connection.execute(createTruckTable);
+    console.log('🚚 Truck table has been successfully created!');
 
-        await connection.execute(createRoutesTable);
-        console.log('✅ Created routes table');
+    await connection.execute(createRoutesTable);
+    console.log('🛣️ Routes table created successfully!');
 
-        await connection.execute(createWarehousesTable);
-        console.log('✅ Created warehouses table');
+    await connection.execute(createWarehousesTable);
+    console.log('🏢 Warehouses table is now available!');
 
-        await connection.execute(createInventoryTable);
-        console.log('✅ Created inventory table');
+    await connection.execute(createInventoryTable);
+    console.log('📦 Inventory table creation completed!');
 
-        await connection.execute(createInventoryTurnoverTable);
-        console.log('✅ Created inventory_turnover table');
+    await connection.execute(createInventoryTurnoverTable);
+    console.log('🔄 Inventory turnover table has been created!');
 
-        await connection.end();
-        console.log('🎉 All missing tables created successfully!');
-        
-    } catch (error) {
-        console.error('❌ Error creating tables:', error.message);
-    }
+    await connection.end();
+    console.log('🎉 All missing tables were created successfully!');
+} catch (error) {
+    console.error('❌ An error occurred while creating the tables:', error.message);
+}
 }
 
 createMissingTables();
